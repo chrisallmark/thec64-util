@@ -8,11 +8,11 @@ A shell script to convert the [C64 Dreams](https://www.zombs-lair.com/blog/categ
 
 ## Running The Script
 
-- Clone this repo or copy the most appropriate `thec64-util` script for your OS
-- For each collection you want to process, either:
+- Clone this repo or copy the `thec64-util` script for your OS along with `THEC64-default.cjm`. Run the script from that directory.
+- For each of the three collections, either:
   - unzip/extract it yourself into the same folder as the script so the expected source folder exists (see table below), **or**
-  - just drop the downloaded archive file next to the script — the script will extract only the files it needs from it automatically (see "Automatic extraction" below)
-- Only the collections you actually want processed need to be present; any collection whose source folder and archive are both missing is skipped with an error for that collection
+  - place the downloaded archive next to the script for automatic extraction
+- If a source folder and its archive are both missing, the script exits when it reaches that collection. It processes C64 Dreams, CSDB Demos, and OneLoad64 in that order.
 
 | Collection | Expected source folder | Expected archive filename |
 |---|---|---|
@@ -20,15 +20,18 @@ A shell script to convert the [C64 Dreams](https://www.zombs-lair.com/blog/categ
 | CSDB Demos | `CSDB Demos Jan2020/Top200` | `CSDB Demos Jan2020.zip` |
 | OneLoad64 | `OneLoad64-Games-Collection-v5` | `OneLoad64-Games-Collection-v5.7z` |
 
+> [!WARNING]
+> The scripts move ROM files out of the source folders. Keep the original archives or a copy of the folders if you want to run the utility again.
+
 ### Automatic extraction
 
-If a collection's source folder doesn't exist yet but its archive is present, the script extracts it automatically before processing — only pulling out the specific paths that collection needs (not the whole archive) to save time and disk space, into the expected source folder shown above. Note that the archives for CSDB Demos and OneLoad64 don't contain a wrapping folder internally (their `.zip`/`.7z` root holds `Top200/`, `.crt` files, and `MultiLoad64/` directly) — the script creates the wrapping folder itself as the extraction destination. If a scoped extraction doesn't produce the expected folder (e.g. the archive's internal layout doesn't match what's expected), the script falls back to extracting the entire archive into that same destination folder and prints a warning.
+If a collection's source folder doesn't exist yet but its archive is present, the script extracts it automatically into the expected source folder. Bash and Zsh try scoped extraction first. PowerShell scopes the `.7z` extractions and extracts the full CSDB Demos ZIP. Note that the archives for CSDB Demos and OneLoad64 don't contain a wrapping folder internally (their `.zip`/`.7z` root holds `Top200/`, `.crt` files, and `MultiLoad64/` directly) — the script creates the wrapping folder itself as the extraction destination. If a scoped extraction doesn't produce the expected folder (e.g. the archive's internal layout doesn't match what's expected), the script falls back to extracting the entire archive into that same destination folder and prints a warning.
 
 This requires an archive tool to be installed:
 - `.7z` archives (C64 Dreams, OneLoad64) need `7z`/`7zz` on PATH (macOS/Linux: `brew install p7zip` or `apt install p7zip-full`; Windows: install [7-Zip](https://www.7-zip.org/) and ensure `7z.exe` is on PATH)
 - `.zip` archives (CSDB Demos) need `unzip` on macOS/Linux (usually preinstalled); PowerShell uses its built-in `Expand-Archive`, no extra install needed
 
-### Linux
+### Linux / macOS
 
 #### BASH Shell:
 
